@@ -42,6 +42,13 @@ This application module supports various capabilities to handle execution of an 
 Logs are automatically emitted to AWS Cloudwatch Log Group: `/<task-name>`.
 To access through the Nullstone CLI, use `nullstone logs` CLI command. (See [`logs`](https://docs.nullstone.io/getting-started/cli/docs.html#logs) for more information)
 
+## Metrics
+
+The Nullstone metrics page charts `app/running_tasks`, `app/compute_time`, `app/cpu` and `app/memory` from
+`ECS/ContainerInsights` (billed as CloudWatch custom metrics). Tasks started with RunTask have no `AWS/ECS` equivalent,
+so when the cluster's `container_insights_enabled` output is `false` these charts are omitted. Event (`AWS/Events`) and
+capability metrics are unaffected. Clusters whose module predates the output are treated as enabled.
+
 ## Secrets
 
 Nullstone automatically injects secrets into your ECS Task through environment variables.
